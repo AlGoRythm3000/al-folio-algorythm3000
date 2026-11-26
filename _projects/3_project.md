@@ -3,7 +3,7 @@ layout: page
 title: Post-seismic damage detection
 description: Fine-tuning YOLOv8/v9/v10 to localize building damage on post-earthquake imagery
 img: assets/img/7.jpg
-importance: 3
+importance: 5
 category: research
 related_publications: false
 ---
