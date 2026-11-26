@@ -37,6 +37,7 @@ Deliver a **proof of concept**: predict, from the operator's motion alone, the m
 - **Built a dataset.** Recorded 125 repetitions of a typical handling cycle (rest, bend, grasp, lift, carry, put down, stand up) at 50 Hz: linear and angular velocities, cord force and button state. Each recording was segmented and labelled with the release click; 100 were used for training and 25 held out for testing.
 - **Designed and compared two models** in Keras/TensorFlow that read a sliding 3-second window and output the probability of "release now": a stacked bidirectional LSTM, and a hybrid CNN-LSTM in which 1-D convolutions extract local features before the LSTM models the dynamics of the gesture.
 - **Defined a success criterion that matches the use case.** A predicted release counts as correct only if it lands between 0.3 s before and 0.7 s after the real click.
+- **Checked the embedded budget.** Ported the CNN-LSTM to an STM32N6 discovery kit, a microcontroller board with a neural processing unit, and connected it to the real ergoskeleton to measure inference times live.
 
 ### Result
 
@@ -154,13 +155,15 @@ All errors sit in a narrow band just beyond the early limit: the models anticipa
 ### Limitations
 
 - Only the _release_ is predicted; engaging the assistance still uses the remote.
-- The evaluation is offline, and inference times were measured on a desktop GPU (GTX 1080 Ti), not on the device's microcontroller.
+- Accuracy was evaluated offline on recorded data. On the hardware side, the model was only timed live on a development board connected to the device; it does not drive the release yet.
 - The dataset covers one typical handling gesture; generalisation to new operators and other tasks remains to be validated.
 - A wrong early release has safety implications, so any deployment would need a conservative threshold and real-world trials.
 
-### Towards on-device inference
+### On-device inference
 
-The natural next step is to quantise the CNN-LSTM and deploy it on a microcontroller with STMicroelectronics' STM32Cube.AI toolchain. Recent microcontrollers with an embedded neural processing unit, such as the STM32N6 family, make this kind of TinyML inference realistic in a battery-powered wearable. The same compute budget would also open the way to Hublex's other idea of voice commands, and to assistance that adapts to each operator.
+The figures above come from a desktop GPU (GTX 1080 Ti), which says little about a battery-powered wearable. I therefore went one step further than the dossier: the CNN-LSTM was ported to an STM32N6 discovery kit, whose Neural-ART accelerator runs neural networks next to a Cortex-M55 core, and the board was connected to the real ergoskeleton to time the inference live, on real sensor streams.
+
+The remaining steps are to run the model inside the device's own firmware and to let it actually trigger the release, with a conservative threshold and trials with operators. The same compute budget would also open the way to Hublex's other idea of voice commands, and to assistance that adapts to each operator.
 
 ### Teaching sequence built on the system
 
