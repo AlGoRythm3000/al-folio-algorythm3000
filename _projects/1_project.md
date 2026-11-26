@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Learned liftings for topological neural networks (research internship, 2025/2026)
+title: Learned liftings for topological neural networks (gap-year research internship, 2025/2026)
 description: What does a differentiable lifting actually learn? A modular pipeline, structure-aware cell scoring and a differentiable over-squashing objective
 img: assets/img/projects/learned-liftings/card.png
 importance: 1
@@ -13,7 +13,7 @@ related_publications: false
   <a href="https://www.centralesupelec.fr/" title="CentraleSupélec" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/centralesupelec.svg' | relative_url }}" alt="CentraleSupélec" style="height: 38px; width: auto;"></a>
 </div>
 
-**INRIA Saclay &amp; CentraleSupélec &mdash; research internship (2026)** &middot; first part of the internship, written up as a working paper.
+**INRIA Saclay &amp; CentraleSupélec &mdash; research intern during my gap year (Mar &ndash; Aug 2026)** &middot; first part of the internship, written up as a working paper.
 
 <table class="table table-sm text-center">
   <thead>
