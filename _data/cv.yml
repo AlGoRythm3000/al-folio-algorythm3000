@@ -84,8 +84,7 @@ cv:
         highlights:
           - Designed an industrial dossier on the neural-network control of an exoskeleton.
           - Implemented and tuned an LSTM (RNN) command model from sensor inputs, focusing on data
-            manipulation and Edge-AI deployment — projected 50%+ increase in adoption rate for
-            industrial clients.
+            manipulation and Edge-AI deployment.
 
       - company: Università di Pavia
         position: Deep Learning Project Intern — Post-seismic Damage Detection
