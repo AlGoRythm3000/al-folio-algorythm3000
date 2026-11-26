@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Measuring over-squashing beyond graphs (2026/2027)
+title: Measuring over-squashing beyond graphs (research project, 2026/2027)
 description: A survey of what is proved, heuristic or open about over-squashing measures on simplicial complexes, cell complexes, hypergraphs and combinatorial complexes
 img: assets/img/projects/oversquashing-survey/card.png
 importance: 3
@@ -8,7 +8,12 @@ category: research
 related_publications: false
 ---
 
-**INRIA Saclay &amp; CentraleSupélec &mdash; research internship (2026)** &middot; manuscript in preparation (_Measuring Over-Squashing Beyond Graphs: A Survey of Measures on Higher-Order Domains_).
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 1rem;">
+  <a href="https://www.inria.fr/en/inria-saclay-centre" title="Inria Saclay" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/inria.svg' | relative_url }}" alt="Inria" style="height: 26px; width: auto;"></a>
+  <a href="https://www.centralesupelec.fr/" title="CentraleSupélec" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/centralesupelec.svg' | relative_url }}" alt="CentraleSupélec" style="height: 38px; width: auto;"></a>
+</div>
+
+**INRIA Saclay &amp; CentraleSupélec &mdash; research project following my internship (2026)** &middot; manuscript in preparation (_Measuring Over-Squashing Beyond Graphs: A Survey of Measures on Higher-Order Domains_).
 
 <table class="table table-sm text-center">
   <thead>
@@ -87,4 +92,4 @@ Some facts recur across the literature and are easy to get wrong, so each one en
 
 The writing followed explicit rules: a result is attributed to a paper only if the statement has been located in it (theorem or equation number, page); informal restatements keep every hypothesis of the source or say which one is dropped; quoted bounds are translated into one notation; and our own computations are never used as sources. Before submission, a script fails if any claim is still tagged as unverified.
 
-<p class="text-muted small mt-4">Manuscript in preparation. The repository is not public yet.</p>
+<p class="mt-4" style="opacity: 0.7; font-size: 0.85em;">Manuscript in preparation. The repository is not public yet.</p>

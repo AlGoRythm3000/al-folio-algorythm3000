@@ -1,12 +1,17 @@
 ---
 layout: page
-title: RNN control for an exoskeleton (M2, 2024/2025)
+title: RNN control for an exoskeleton (M2 industrial project, 2024/2025)
 description: Predicting when the operator wants to release a load, with LSTM and CNN-LSTM models, for an industrial ergoskeleton
 img: assets/img/projects/exoskeleton/card.png
 importance: 4
 category: engineering
 related_publications: false
 ---
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 1rem;">
+  <a href="https://www.hublex.fr/" title="Hublex" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/hublex.jpg' | relative_url }}" alt="Hublex" style="height: 42px; width: auto;"></a>
+  <a href="https://ens-paris-saclay.fr/" title="ENS Paris-Saclay" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/ens-paris-saclay.png' | relative_url }}" alt="ENS Paris-Saclay" style="height: 34px; width: auto;"></a>
+</div>
 
 **Hublex &mdash; R&amp;D part-time engineer (Sep 2024 &ndash; Jun 2025)** &middot; also the industrial case study of my _agrégation_ dossier (Engineering Sciences, computer engineering option).
 
@@ -64,10 +69,10 @@ Deliver a **proof of concept**: predict, from the operator's motion alone, the m
 Before changing the control logic, I modelled the Ergoskel in SysML (use cases, block definition, requirements, behaviour). The state machine makes the target explicit: once the remote is paired, each button press toggles the cords between _locked_ and _released_, and the device switches off after 10 minutes of inactivity or a 5-second press. The project replaces the trigger of the _release_ transition with a prediction.
 
 <div class="row">
-    <div class="col-sm-5 mt-3 mt-md-0">
+    <div class="col-sm-4 mt-3 mt-md-0">
         {% include figure.liquid path="assets/img/projects/exoskeleton/sysml-use-case.png" alt="SysML use case diagram of the ergoskeleton" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
-    <div class="col-sm-7 mt-3 mt-md-0 d-flex align-items-center">
+    <div class="col-sm-8 mt-3 mt-md-0 d-flex align-items-center">
         {% include figure.liquid path="assets/img/projects/exoskeleton/sysml-state-machine.png" alt="SysML state machine of the current remote-based control" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
@@ -183,4 +188,4 @@ The second half of the agrégation dossier turns the Ergoskel into teaching mate
     An I²C frame captured on the oscilloscope, the starting point of the flagship lab.
 </div>
 
-<p class="text-muted small mt-4">Part of the technical details of the device are covered by a confidentiality agreement with Hublex and are intentionally left out of this page.</p>
+<p class="mt-4" style="opacity: 0.7; font-size: 0.85em;">Part of the technical details of the device are covered by a confidentiality agreement with Hublex and are intentionally left out of this page.</p>

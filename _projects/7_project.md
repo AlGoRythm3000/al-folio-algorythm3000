@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Do liftings reduce over-squashing? (2025/2026)
+title: Do liftings reduce over-squashing? (research internship, 2025/2026)
 description: A controlled measurement of how lifting a graph to a cell complex, a simplicial complex or a hypergraph changes over-squashing between its nodes
 img: assets/img/projects/lifting-oversquashing/card.png
 importance: 2
@@ -8,9 +8,14 @@ category: research
 related_publications: false
 ---
 
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 1rem;">
+  <a href="https://www.inria.fr/en/inria-saclay-centre" title="Inria Saclay" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/inria.svg' | relative_url }}" alt="Inria" style="height: 26px; width: auto;"></a>
+  <a href="https://www.centralesupelec.fr/" title="CentraleSupélec" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/centralesupelec.svg' | relative_url }}" alt="CentraleSupélec" style="height: 38px; width: auto;"></a>
+</div>
+
 **INRIA Saclay &amp; CentraleSupélec &mdash; research internship (2026)** &middot; manuscript in preparation (_Lifting matters: do higher-order liftings reduce oversquashing?_, target ICML 2027).
 
-<a href="https://github.com/AlGoRythm3000/difflifting" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a> <span class="text-muted small">my fork of the official ∂lift code base; the study lives in <code>oversquashing/</code>.</span>
+<a href="https://github.com/AlGoRythm3000/difflifting" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a> <span style="opacity: 0.7; font-size: 0.85em;">my fork of the official ∂lift code base; the study lives in <code>oversquashing/</code>.</span>
 
 <table class="table table-sm text-center">
   <thead>

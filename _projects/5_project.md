@@ -1,12 +1,16 @@
 ---
 layout: page
-title: Camera-only autonomous car (M1, 2023/2024)
+title: Camera-only autonomous car (M1 research project, 2023/2024)
 description: Reinforcement learning in simulation and image preprocessing to drive a 1/10-scale car on a track marked only by white lines
 img: assets/img/projects/covapsy/card.jpg
 importance: 5
 category: engineering
 related_publications: false
 ---
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 1rem;">
+  <a href="https://ens-paris-saclay.fr/" title="ENS Paris-Saclay" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/ens-paris-saclay.png' | relative_url }}" alt="ENS Paris-Saclay" style="height: 34px; width: auto;"></a>
+</div>
 
 **ENS Paris-Saclay &mdash; M1 research project (TER), supervised by Anthony Juton and Sergio Rodriguez (Jan &ndash; Jun 2024)** &middot; part of the school's autonomous-car projects built around the [COVAPSY](https://github.com/ajuton-ens/CourseVoituresAutonomesSaclay) race.
 
@@ -41,7 +45,8 @@ Adapt the simulator and the learning pipeline to a white-line track, and use ima
 
 - In simulation, the car learns to drive around the new track, and preprocessing makes training clearly faster: the more preprocessing, the faster the learning.
 - The gain is less clear in the test phases, and an advanced agent starts oscillating from left to right at every step.
-- Real and simulated images still differ in the position and shape of the line. Registering simulation onto reality is the main open step before the car could race.
+- Real and simulated images still differ in the position and shape of the line. Registering simulation onto reality is the main open step before the white-line car could compete.
+- Alongside the TER, I took part in the COVAPSY race at ENS Paris-Saclay.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -164,4 +169,4 @@ $$\varphi_{f,g}(k, l) = \frac{1}{N^2} \sum_{i,j} f(i, j)\, g(i - k, j - l),$$
 
 computed once on the first frame, assuming the offset stays constant. Other next steps: a more complex track with obstacles, robustness to light reflections on the floor, a depth camera (Intel RealSense D435i), and a longer history of frames as input.
 
-<p class="text-muted small mt-4">This work builds on the Webots simulator, the PPO pipeline and the supervisor developed in previous TER projects at ENS Paris-Saclay.</p>
+<p class="mt-4" style="opacity: 0.7; font-size: 0.85em;">This work builds on the Webots simulator, the PPO pipeline and the supervisor developed in previous TER projects at ENS Paris-Saclay.</p>

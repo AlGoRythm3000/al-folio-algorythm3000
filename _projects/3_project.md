@@ -1,21 +1,25 @@
 ---
 layout: page
-title: Post-seismic damage detection (M1, 2023/2024)
-description: Bringing a lab's YOLOv8 pipeline to YOLOv9 to detect cracks, spalling, corrosion and leaching on photos taken after earthquakes
+title: Post-seismic damage detection (M1 internship, 2023/2024)
+description: Fine-tuning YOLOv8, v9 and v10 to detect cracks, spalling, corrosion and leaching on photos taken after earthquakes
 img: assets/img/projects/damage-detection/card.jpg
 importance: 5
 category: research
 related_publications: false
 ---
 
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 1rem;">
+  <a href="https://en.unipv.it/" title="Università di Pavia" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/unipv.svg' | relative_url }}" alt="Università di Pavia" style="height: 42px; width: auto;"></a>
+</div>
+
 **Università di Pavia &mdash; Computer Vision &amp; Multimedia Lab (CVMLab), deep learning intern supervised by Piercarlo Dondi (Jun &ndash; Aug 2024)**
 
 <table class="table table-sm text-center">
   <thead>
-    <tr><th>Data</th><th>Models</th><th>Best mAP@0.5</th><th>Stack</th></tr>
+    <tr><th>Data</th><th>Models</th><th>Detection quality</th><th>Stack</th></tr>
   </thead>
   <tbody>
-    <tr><td>~10,000 post-earthquake photos, 4 damage classes</td><td>YOLOv8s vs YOLOv9s, fine-tuned from COCO</td><td><strong>0.377</strong> (YOLOv9s)</td><td>Ultralytics 8.2 &middot; PyTorch &middot; Tkinter &middot; GTX 1080 Ti / RTX 4090</td></tr>
+    <tr><td>~10,000 post-earthquake photos, 4 damage classes</td><td>YOLOv8, YOLOv9 and YOLOv10, fine-tuned from COCO</td><td><strong>+0.16</strong> mAP over the internship</td><td>Ultralytics 8.2 &middot; PyTorch &middot; Tkinter &middot; GTX 1080 Ti / RTX 4090</td></tr>
   </tbody>
 </table>
 
@@ -27,19 +31,20 @@ After an earthquake, assessing the damage to buildings quickly is critical to ke
 
 ### Task
 
-Bring the lab's detection pipeline, built on YOLOv8, to the newest generation of the model (YOLOv9), find out whether it detects damage better, and improve the tooling used to inspect the predictions.
+Bring the lab's detection pipeline, built on YOLOv8, to the newest generations of the model (YOLOv9 and YOLOv10), find out whether they detect damage better, and improve the tooling used to inspect the predictions.
 
 ### Action
 
-- **Ported the lab's YOLOv8 project to Ultralytics 8.2**, the version of the framework that can run any YOLO generation. The project was deeply nested, so every call, class and variable had to be checked against the reorganised framework to keep the behaviour identical. This unblocked the experiments with YOLOv9 (mine) and YOLOv10 (a fellow intern's).
-- **Fine-tuned COCO-pretrained YOLOv8s and YOLOv9s** (plus a few tests of the nano versions) over many runs, varying the number of epochs, the image size (up to 1088 px) and the batch size: short runs on a GTX 1080 Ti, long ones (100+ epochs, 6 to 12 hours) on an RTX 4090.
+- **Ported the lab's YOLOv8 project to Ultralytics 8.2**, the version of the framework that can run any YOLO generation. The project was deeply nested, so every call, class and variable had to be checked against the reorganised framework to keep the behaviour identical. This unblocked the experiments with YOLOv9 and YOLOv10, the latter together with a fellow intern.
+- **Fine-tuned COCO-pretrained YOLOv8, YOLOv9 and YOLOv10 models** (mostly the small versions, plus a few nano tests) over many runs, varying the number of epochs, the image size (up to 1088 px) and the batch size: short runs on a GTX 1080 Ti, long ones (100+ epochs, 6 to 12 hours) on an RTX 4090.
 - **Extended an open-source image viewer** written with Tkinter (about 900 lines): browse a whole dataset from a searchable list, switch between the ground-truth and the predicted boxes, and sort images by their number of true positives read from the validation results.
 - **Evaluated per class** with precision–recall curves and the mean average precision (mAP@0.5).
 
 ### Result
 
+- Over the whole internship, fine-tuning and data curation improved the mean average precision by **0.16**.
 - The batch size matters most for YOLOv9s: its mAP stays around 0.25 with batches of 4 to 12, and levels off around 0.37 from 16 upwards. Larger images also help, within the GPU memory limits.
-- YOLOv9s reaches a mAP@0.5 of **0.377** against **0.367** for YOLOv8s (+2.7 %), with fewer parameters but more epochs to converge. The gain comes mostly from leaching; on the other classes the two models are on par, so the improvement is not significant overall.
+- In the comparison of June 2024, YOLOv9s reaches a mAP@0.5 of **0.377** against **0.367** for YOLOv8s (+2.7 %), with fewer parameters but more epochs to converge. The gain comes mostly from leaching; on the other classes the two models are on par, so the improvement is not significant overall.
 - The extended viewer makes it possible to compare predictions with the ground truth image by image. The side-by-side view I started was left unfinished.
 
 <div class="row mt-3">
@@ -81,6 +86,8 @@ For damage assessment, both errors matter: a missed crack can hide a dangerous s
 
 ### Results per class
 
+The comparison below dates from the mid-internship report (June 2024), between the small versions of YOLOv8 and YOLOv9.
+
 <table class="table table-sm text-center">
   <thead>
     <tr><th>AP@0.5</th><th>Crack</th><th>Spalling</th><th>Corrosion</th><th>Leaching</th><th>All classes</th></tr>
@@ -110,4 +117,4 @@ Reading the results class by class changes the conclusion: the overall gain of Y
 - Most of the time went into understanding and adapting an existing, deeply nested code base rather than writing new code: a realistic picture of applied research, and a good exercise in keeping behaviour identical through a migration.
 - A single headline metric can hide opposite trends between classes; per-class curves and an image-by-image viewer are what made the results interpretable.
 
-<p class="text-muted small mt-4">The dataset was provided by EUCENTRE; apart from the viewer screenshot, its photos are not reproduced here.</p>
+<p class="mt-4" style="opacity: 0.7; font-size: 0.85em;">The dataset was provided by EUCENTRE; apart from the viewer screenshot, its photos are not reproduced here.</p>
