@@ -37,12 +37,13 @@ Deliver a **proof of concept**: predict, from the operator's motion alone, the m
 - **Built a dataset.** Recorded 125 repetitions of a typical handling cycle (rest, bend, grasp, lift, carry, put down, stand up) at 50 Hz: linear and angular velocities, cord force and button state. Each recording was segmented and labelled with the release click; 100 were used for training and 25 held out for testing.
 - **Designed and compared two models** in Keras/TensorFlow that read a sliding 3-second window and output the probability of "release now": a stacked bidirectional LSTM, and a hybrid CNN-LSTM in which 1-D convolutions extract local features before the LSTM models the dynamics of the gesture.
 - **Defined a success criterion that matches the use case.** A predicted release counts as correct only if it lands between 0.3 s before and 0.7 s after the real click.
-- **Checked the embedded budget.** Ported the CNN-LSTM to an STM32N6 discovery kit, a microcontroller board with a neural processing unit, and connected it to the real ergoskeleton to measure inference times live.
+- **Checked the embedded budget.** Ported the CNN-LSTM to an STM32N6 discovery kit, a microcontroller board with a neural processing unit, and connected it to the real ergoskeleton to measure inference times live: **50&ndash;70 ms** per prediction.
 
 ### Result
 
 - The **CNN-LSTM** reaches **99.5 % accuracy** over ~8,000 test windows, detects **98.6 %** of the release windows with **94.9 % precision**, and runs in **0.51 ms per window**, three times faster than the LSTM (1.54 ms, both measured on a GPU).
 - Every remaining error is a slightly _early_ prediction (about 0.5 s before the click, with a spread of 0.02 s), never a late one.
+- On a microcontroller board connected to the real device, one prediction takes **50&ndash;70 ms**, well within the 0.3 s tolerance of the release criterion.
 - The proof of concept satisfied Hublex's technical team, and a follow-up as a CIFRE PhD was proposed.
 
 <div class="row mt-3">
@@ -161,7 +162,7 @@ All errors sit in a narrow band just beyond the early limit: the models anticipa
 
 ### On-device inference
 
-The figures above come from a desktop GPU (GTX 1080 Ti), which says little about a battery-powered wearable. I therefore went one step further than the dossier: the CNN-LSTM was ported to an STM32N6 discovery kit, whose Neural-ART accelerator runs neural networks next to a Cortex-M55 core, and the board was connected to the real ergoskeleton to time the inference live, on real sensor streams.
+The figures above come from a desktop GPU (GTX 1080 Ti), which says little about a battery-powered wearable. I therefore went one step further than the dossier: the CNN-LSTM was ported to an STM32N6 discovery kit, whose Neural-ART accelerator runs neural networks next to a Cortex-M55 core, and the board was connected to the real ergoskeleton to time the inference live, on real sensor streams. One prediction takes **50&ndash;70 ms** on the board: slower than on the GPU, but well within the 0.3 s early tolerance of the release criterion, so the model fits a microcontroller-class budget.
 
 The remaining steps are to run the model inside the device's own firmware and to let it actually trigger the release, with a conservative threshold and trials with operators. The same compute budget would also open the way to Hublex's other idea of voice commands, and to assistance that adapts to each operator.
 
