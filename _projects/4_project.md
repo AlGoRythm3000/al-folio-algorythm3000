@@ -1,6 +1,6 @@
 ---
 layout: page
-title: RNN control for an exoskeleton
+title: RNN control for an exoskeleton (M2, 2024/2025)
 description: Predicting when the operator wants to release a load, with LSTM and CNN-LSTM models, for an industrial ergoskeleton
 img: assets/img/projects/exoskeleton/card.png
 importance: 4

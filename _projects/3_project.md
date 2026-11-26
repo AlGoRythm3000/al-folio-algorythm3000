@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Post-seismic damage detection
+title: Post-seismic damage detection (M1, 2023/2024)
 description: Fine-tuning YOLOv8/v9/v10 to localize building damage on post-earthquake imagery
 img: assets/img/7.jpg
 importance: 5

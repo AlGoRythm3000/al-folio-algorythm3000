@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Learned liftings for topological neural networks
+title: Learned liftings for topological neural networks (2025/2026)
 description: What does a differentiable lifting actually learn? A modular pipeline, structure-aware cell scoring and a differentiable over-squashing objective
 img: assets/img/projects/learned-liftings/card.png
 importance: 1

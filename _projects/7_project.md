@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Do liftings reduce over-squashing?
+title: Do liftings reduce over-squashing? (2025/2026)
 description: A controlled measurement of how lifting a graph to a cell complex, a simplicial complex or a hypergraph changes over-squashing between its nodes
 img: assets/img/projects/lifting-oversquashing/card.png
 importance: 2

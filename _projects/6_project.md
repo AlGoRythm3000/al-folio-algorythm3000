@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Local Edge-AI pipeline on Radxa Rock 4D
+title: Local Edge-AI pipeline on Radxa Rock 4D (2025 – present)
 description: On-device LLMs and VLM-based vision tools for real-time spatial analysis
 img: assets/img/6.jpg
 importance: 6

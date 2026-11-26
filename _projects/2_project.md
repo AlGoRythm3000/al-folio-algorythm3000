@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Tax-fraud estimation
+title: Tax-fraud estimation (2025/2026)
 description: Correcting the selection bias of tax audits with XGBoost, Bayesian optimisation and Shapley values, to estimate the tax gap
 img: assets/img/projects/tax-gap/card.png
 importance: 4

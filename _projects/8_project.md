@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Measuring over-squashing beyond graphs
+title: Measuring over-squashing beyond graphs (2026/2027)
 description: A survey of what is proved, heuristic or open about over-squashing measures on simplicial complexes, cell complexes, hypergraphs and combinatorial complexes
 img: assets/img/projects/oversquashing-survey/card.png
 importance: 3
