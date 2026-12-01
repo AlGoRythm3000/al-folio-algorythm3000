@@ -13,7 +13,7 @@ related_publications: false
   <a href="https://www.centralesupelec.fr/" title="CentraleSupélec" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/centralesupelec.svg' | relative_url }}" alt="CentraleSupélec" style="height: 38px; width: auto;"></a>
 </div>
 
-**INRIA Saclay &amp; CentraleSupélec &mdash; research intern during my gap year (Mar &ndash; Aug 2026)** &middot; manuscript in preparation (_Lifting matters: do higher-order liftings reduce oversquashing?_, target ICML 2027).
+**INRIA Saclay &amp; CentraleSupélec &mdash; research intern during my gap year (Mar &ndash; Aug 2026)** &middot; first-author manuscript in preparation (_Does Lifting Relieve Oversquashing? Measuring Influence Between the Original Nodes_, to be submitted to ICML 2027; draft available upon request).
 
 <a href="https://github.com/AlGoRythm3000/difflifting" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a> <span style="opacity: 0.7; font-size: 0.85em;">my fork of the official ∂lift code base; the study lives in <code>oversquashing/</code>.</span>
 
@@ -48,7 +48,7 @@ Measure, under a single message-passing scheme and on equal footing, whether eac
 
 - Some answers are known before measuring. For resistance, a lifting that keeps the nodes and edges acts as a weighted rewiring of the graph and can only lower resistance, so the sign of the effect is not a finding: its size against the random reference is. Influence has no such guarantee, because adding cells also dilutes what each node receives.
 - An exploratory phase on MUTAG and PROTEINS showed that connectivity metrics can be "gamed": liftings that collapse a graph into a few huge hyperedges look best on every over-squashing metric while discarding the structure a classifier needs. This is why the final protocol compares against a budget-matched reference rather than against raw values.
-- The full study is running and the manuscript is in preparation.
+- The manuscript is in preparation, to be submitted to ICML 2027.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">

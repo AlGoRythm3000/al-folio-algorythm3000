@@ -7,14 +7,14 @@ first_name: Gabriel
 middle_name:
 last_name: Franco
 contact_note: >
-  Gabriel (he/him) &mdash; open to PhD opportunities in robotics and computer vision (starting October 2027).
+  Gabriel (he/him) &mdash; open to PhD opportunities in computer vision and robot learning (starting October 2027).
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Personal website of Gabriel Franco &mdash; MSc student in AI, Machine Learning and Data Science (IASD, ENS Ulm / Mines Paris / Dauphine-PSL)
   and ENS Paris-Saclay. Research in geometric &amp; topological deep learning, computer vision and applied machine learning.
 footer_text: >
   &copy; Gabriel Franco. Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Gabriel Franco, machine learning, geometric deep learning, topological deep learning, graph neural networks, computer vision, data science, ENS Paris-Saclay, IASD
+keywords: Gabriel Franco, machine learning, geometric deep learning, topological deep learning, graph neural networks, computer vision, robot learning, data science, ENS Paris-Saclay, IASD
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🧠 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

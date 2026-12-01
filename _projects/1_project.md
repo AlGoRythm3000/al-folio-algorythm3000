@@ -13,7 +13,7 @@ related_publications: false
   <a href="https://www.centralesupelec.fr/" title="CentraleSupélec" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="{{ '/assets/img/logos/centralesupelec.svg' | relative_url }}" alt="CentraleSupélec" style="height: 38px; width: auto;"></a>
 </div>
 
-**INRIA Saclay &amp; CentraleSupélec &mdash; research intern during my gap year (Mar &ndash; Aug 2026)** &middot; first part of the internship, written up as a working paper.
+**INRIA Saclay &amp; CentraleSupélec &mdash; research intern during my gap year (Mar &ndash; Aug 2026)** &middot; first part of the internship, written up as an internal working draft.
 
 <table class="table table-sm text-center">
   <thead>
@@ -119,4 +119,4 @@ The figure shows the pattern discussed above on a single graph: under the task l
 - Three baselines are still missing to settle the mechanisms: a plain GNN under the same protocol, a random selection at the same acceptance rate, and a static resistance-based rewiring.
 - The benchmarks are small molecular and protein graphs; long-range benchmarks would test the over-squashing side more directly.
 
-<p class="mt-4" style="opacity: 0.7; font-size: 0.85em;">Manuscript in preparation. The code is not public yet.</p>
+<p class="mt-4" style="opacity: 0.7; font-size: 0.85em;">Internal working draft. The code is not public yet.</p>

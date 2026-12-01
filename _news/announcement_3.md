@@ -5,5 +5,5 @@ inline: true
 related_posts: false
 ---
 
-Wrapped up my data-scientist internship at the **Ministry of the Economy and Finance** &mdash; tax-fraud
+Wrapped up my data-scientist internship at the **Ministry of the Economy and Finance** &mdash; tax-gap
 estimation with gradient boosting and Shapley-value explainability.

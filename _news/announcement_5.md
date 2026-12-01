@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Admitted to the **Agrégation** in Engineering and Computer Sciences &mdash; national rank 15 / 151.
+Admitted to the **Agrégation** in Engineering Sciences (Computer Engineering option) &mdash; ranked 15th of 151.

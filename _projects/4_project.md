@@ -17,10 +17,10 @@ related_publications: false
 
 <table class="table table-sm text-center">
   <thead>
-    <tr><th>Window accuracy</th><th>Release events detected</th><th>Inference time</th><th>Outcome</th></tr>
+    <tr><th>Window accuracy</th><th>Release events detected</th><th>On-device inference</th><th>Outcome</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>99.5 %</strong></td><td><strong>98.6 %</strong></td><td><strong>0.51 ms</strong> / window</td><td>Proof of concept endorsed by Hublex&rsquo;s technical team</td></tr>
+    <tr><td><strong>99.5 %</strong></td><td><strong>98.6 %</strong></td><td><strong>50&ndash;70 ms</strong> / prediction (STM32N6)</td><td>Proof of concept endorsed by Hublex&rsquo;s technical team</td></tr>
   </tbody>
 </table>
 

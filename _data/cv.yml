@@ -14,185 +14,175 @@ cv:
     - network: LinkedIn
       username: gabriel-franco-b401161a2
   sections:
-    Summary:
-      - bullet: Final-year Master's degree student in Machine Learning at the IASD MSc (Ecole Normale Supérieure d'Ulm / Mines
-          Paris / Dauphine-PSL) with a background from Ecole Normale Supérieure Paris-Saclay (Computer Science & Electrical Engineering) where I am *normalien* (trainee civil servant). I work on geometric and topological deep learning, computer vision
-          and applied machine learning, with hands-on experience across research labs, public
-          administration and industrial R&D. Admitted to the French Agrégation in Engineering and
-          Computer Sciences (national rank 15/151). Incoming Visiting Student Researcher at Microsoft Research
-          (Spatial AI Lab, Zurich, April–September 2027) for my Master's thesis, seeking a PhD position
-          in robotics and computer vision starting in October 2027.
-
-    Papers:
-      - bullet: "*Lifting matters: do higher-order liftings reduce oversquashing?* — manuscript in preparation
-          (target: ICML 2027)."
-      - bullet: "*Measuring Over-Squashing Beyond Graphs: A Survey of Measures on Higher-Order Domains* —
-          manuscript in preparation."
-
-    Experience:
-      - company: Microsoft Research — Spatial AI Lab
-        position: Incoming Visiting Student Researcher — Master's Thesis
-        location: Zurich, Switzerland
-        start_date: 2027-04
-        end_date: 2027-09
-        highlights:
-          - "Master's thesis: study of the cone effect in multimodal embedders (CLIP, SigLIP), on synthetic
-            experiments and real models."
-          - Will design training methods that spread embeddings over the full embedding space, to improve
-            expressivity and close the modality gap.
-
-      - company: INRIA Saclay & CentraleSupélec (Center for Visual Computing)
-        position: Research Assistant — Geometric & Topological Deep Learning
-        location: Gif-sur-Yvette, France
-        start_date: 2026-03
-        end_date: 2026-08
-        highlights:
-          - Developing methods to tackle oversmoothing and oversquashing in graph learning through
-            rewiring and lifting techniques.
-          - Working with topological and graph neural network architectures (CWN, GIN, GPS, GAN, CIN)
-            and recent topological deep learning tooling (DiffLift, TopoTune, TopoModelX).
-          - This work led to two research papers (see Papers).
-
-      - company: Ministry of the Economy and Finance — Directorate for Tax Studies and Statistics
-        position: Data Scientist Intern — Tax Fraud Estimation
-        location: Paris, France
-        start_date: 2025-10
-        end_date: 2026-02
-        highlights:
-          - Developed data-science models to evaluate tax fraud and under-declaration using ensemble
-            learning (XGBoost).
-          - Improved the model F1-score from 0.16 to 0.23 with Bayesian hyperparameter optimization.
-          - Ran explainable-AI analysis using Shapley values on gradient-boosted trees to interpret
-            predictions.
-
-      - company: French Embassy in Berlin — Service for Science and Technology
-        position: Intern — Scientific Cooperation
-        location: Berlin, Germany
-        start_date: 2025-06
-        end_date: 2025-09
-        highlights:
-          - Coordinated the first "Fête de la Science" in Germany — 20 events across 7 Franco-German
-            high schools (communication, management, logistics).
-          - Conducted strategic mapping of the German scientific-culture and innovation ecosystem for
-            diplomatic reporting.
-
-      - company: Hublex
-        position: R&D Part-time Engineer — RNN Control for an Exoskeleton
-        location: Cachan, France
-        start_date: 2024-09
-        end_date: 2025-06
-        highlights:
-          - Designed an industrial dossier on the neural-network control of an exoskeleton.
-          - Implemented and tuned an LSTM (RNN) command model from sensor inputs, focusing on data
-            manipulation and Edge-AI deployment.
-
-      - company: Università di Pavia
-        position: Deep Learning Project Intern — Post-seismic Damage Detection
-        location: Pavia, Italy
-        start_date: 2024-06
-        end_date: 2024-08
-        highlights:
-          - Developed and fine-tuned a damage-detection algorithm with the YOLOv8/v9/v10 frameworks
-            on post-seismic images, improving mean Average Precision for damage localization by 0.16.
-          - Gained hands-on experience with ultralytics, PyTorch and TensorFlow.
-
-      - company: Les Glénans
-        position: Catamaran Instructor
-        location: France
-        start_date: 2020-01
-        end_date: present
-        highlights:
-          - Sailing instructor at Les Glénans, France's largest sailing school, since 2020.
+    Objective:
+      - bullet: M.Sc. student in AI and machine learning (PSL University, IASD) and incoming Visiting Student Researcher
+          at Microsoft Research (Spatial AI Lab, Zurich, April–Sept. 2027, Master's thesis). Seeking a **PhD in computer
+          vision and robot learning** from October 2027, with the long-term goal of an academic career combining research
+          and teaching.
 
     Education:
-      - institution: ENS Ulm, Mines Paris & Université Paris Dauphine-PSL
-        area: Artificial Intelligence, Machine Learning and Data Science (IASD)
-        degree: MSc
+      - institution: PSL University — ENS Ulm, Mines Paris, Université Paris Dauphine-PSL
+        area: "“IASD” in AI, Machine Learning and Data Science (in English)"
+        degree: M.Sc.
         location: Paris, France
         start_date: 2026-09
         end_date: 2027-06
         highlights:
-          - "Coursework: Reinforcement Learning, Theoretical Foundations of Machine Learning, Deep
-            Learning for Image Analysis, Kernel Methods, Robot Learning, Dynamical Systems in ML,
-            Bayesian Machine Learning."
+          - "Fall 2026: Foundations of Machine Learning (F. Bach), Deep Learning for Image Analysis, Reinforcement
+            Learning, Natural Language Processing and LLMs, Explainable and Interpretable AI, Data Acquisition,
+            Extraction and Storage, Data Science Lab; audited: Optimal Transport (G. Peyré)."
+          - "Spring 2027: Robot Learning, Point Clouds and 3D Modeling, Mathematics of Deep Learning, Advanced Machine
+            Learning, Trustworthy Machine Learning, Diffusion Models (S. Mallat, Collège de France)."
 
-      - institution: Ecole Normale Supérieure (ENS) Paris-Saclay (part of Université Paris-Saclay)
-        area: Computer Science and Electrical Engineering
-        degree: MSc
+      - institution: École Normale Supérieure Paris-Saclay / Université Paris-Saclay
+        area: Electronics, Electrical Energy and Control (E3A), M2 teaching track
+        degree: M.Sc.
         location: Gif-sur-Yvette, France
         start_date: 2023-09
         end_date: 2025-06
         highlights:
-          - "Coursework: Reinforcement Learning, Audio/Image/Signal Processing, Deep Learning & AI, Inverse Problems, HPC, Databases & SQL, Information Theory & Source
-            Coding, Embedded Systems & Edge Computing, Wavelets."
-          - Admitted to the Agrégation (national teaching competition for higher-education
-            professors) in Engineering and Computer Sciences — nationwide rank 15/151.
+          - "Best grades (out of 20, pass mark 10, not converted): Image Processing 16.70; Image Processing and AI
+            module 15.41; Image and Signal Processing 15.12; Telecommunications Electronics 14.69; Databases and
+            Software Engineering 14.67."
+          - "Coursework: signal and image processing, wavelets, information theory and source coding, control of
+            nonlinear systems and Kalman filtering, embedded systems, high-performance computing, computer
+            architecture, networks and operating systems, databases and software engineering, AI for cultural
+            heritage and medical imaging."
+          - "Admitted to the Agrégation in Engineering Sciences (Computer Engineering option), France's national
+            competitive examination for teaching, 2025: ranked 15th of 151."
 
-      - institution: Ecole Normale Supérieure (ENS) Paris-Saclay (part of Université Paris-Saclay)
-        area: Engineering
-        degree: BSc
+      - institution: École Normale Supérieure Paris-Saclay / Université Paris-Saclay
+        area: Engineering Science, SAPHIRE double-degree programme
+        degree: B.Sc. (Licence)
         location: Gif-sur-Yvette, France
         start_date: 2022-09
         end_date: 2023-06
         highlights:
-          - "Coursework: Object-Oriented Programming, Advanced Probability & Stochastic Processes,
-            Estimation & Optimization Theory, Signal Processing, Linear Systems & Control Theory."
+          - "Best grades: Computer Science 17.00/20, Numerical Methods 14.65/20, Digital Electronics 14.34/20."
 
-      - institution: Lycée Sainte-Geneviève / Lycée de Cachan
-        area: Preparatory Classes for the Grandes Écoles (PTSI / PT*, Advanced Track)
+      - institution: Lycée de Cachan, then Lycée Sainte-Geneviève
+        area: Classes préparatoires PTSI/PT* (mathematics, physics, engineering)
         degree: CPGE
-        location: Versailles / Cachan, France
+        location: Cachan / Versailles, France
         start_date: 2019-09
         end_date: 2022-06
         highlights:
-          - Advanced Mathematics, Engineering Sciences and Physics.
-          - Admitted to ENS Paris-Saclay — nationwide rank 188/2560.
+          - "Entered ENS Paris-Saclay through the national competitive examination: ranked 188th of 2,560."
 
-    Projects:
-      - name: Local Edge-AI pipeline on Radxa Rock 4D
-        start_date: 2025-01
-        end_date: present
-        summary: On-device LLMs and VLM-based vision tools for real-time spatial analysis on a
-          single-board computer. 
+    Manuscripts:
+      - bullet: "**G. Franco** et al. *Does Lifting Relieve Oversquashing? Measuring Influence Between the Original
+          Nodes.* First author. In preparation, to be submitted to ICML 2027. Draft available upon request."
+      - bullet: "**G. Franco** (sole author). *Measuring Over-Squashing Beyond Graphs: A Survey of Measures on
+          Higher-Order Domains.* Full draft (11 pages, about 100 references), in revision.
+          [PDF](https://algorythm3000.github.io/al-folio-algorythm3000/assets/pdf/Franco_2026_survey_oversquashing_higher_order.pdf)"
+
+    Experience:
+      - company: Microsoft Research — Spatial AI Lab
+        position: Incoming Visiting Student Researcher — Multimodal Embeddings
+        location: Zurich, Switzerland
+        start_date: 2027-04
+        end_date: 2027-09
         highlights:
-          - Quantized LLM / VLM inference running fully on-device.
-          - Multiple companion projects on Arduino Uno; regular hackathon participation.
-      
-      - name: COVAPSY — Autonomous Racing Car Competition
+          - Master's thesis. Will study the cone effect and the modality gap in vision-language encoders (CLIP,
+            SigLIP), and design training methods that spread embeddings over the full representation space.
+
+      - company: Inria Saclay & CentraleSupélec (CVN)
+        position: Research Intern — Information Bottlenecks in Topological Neural Networks
+        location: Gif-sur-Yvette, France
+        start_date: 2026-03
+        end_date: 2026-08
+        highlights:
+          - "Tested a widely repeated but never measured claim: that lifting graphs to higher-order domains (cell and
+            simplicial complexes, hypergraphs) relieves oversquashing."
+          - Designed the measurements (effective resistance, structural and Jacobian influence) and compared each
+            lifting with a random baseline of the same size; re-implemented nine liftings on the ∂lift code base and
+            ran 62 paired statistical tests on MUTAG, NCI1, PROTEINS and ENZYMES (PyTorch Geometric, TopoModelX).
+          - Worked largely on my own during a month-long absence of my supervisor; led to a first-author manuscript,
+            then a sole-author survey written after the internship.
+
+      - company: Hublex
+        position: R&D Engineer (part-time) — Sequence Models for Exoskeleton Control
+        location: Cachan, France
+        start_date: 2024-09
+        end_date: 2025-06
+        highlights:
+          - "Built LSTM and CNN-LSTM models that predict when the operator releases a load, from IMU signals recorded
+            on an industrial ergoskeleton: 99.5% window accuracy, 98.6% of release events detected."
+          - Deployed the model on an STM32N6 microcontroller connected to the real device (50–70 ms per prediction);
+            proof of concept endorsed by Hublex's technical team, which proposed a follow-up industrial (CIFRE) PhD.
+
+      - company: University of Pavia — Computer Vision & Multimedia Lab (supervisor P. Dondi)
+        position: Deep Learning Intern — Post-Earthquake Damage Detection
+        location: Pavia, Italy
+        start_date: 2024-06
+        end_date: 2024-08
+        highlights:
+          - Fine-tuned and compared YOLOv8, v9 and v10 detectors on about 10,000 post-earthquake photos (4 damage
+            classes), improving mean Average Precision by 0.16 for damage localization.
+          - Ported the code base to a recent Ultralytics release and built an image-review tool (PyTorch,
+            Ultralytics).
+
+      - company: French Ministry of the Economy and Finance (DGFiP), Department of Tax Studies and Statistics
+        position: Data Scientist Intern — Tax-Gap Estimation
+        location: Paris, France
+        start_date: 2025-10
+        end_date: 2026-02
+        highlights:
+          - Built gradient-boosting models (XGBoost) to detect corporate under-declaration; raised the F1-score from
+            0.16 to 0.23 with Bayesian hyperparameter optimization, and explained predictions with Shapley values.
+
+      - company: ENS Paris-Saclay, M1 research project (supervisors A. Juton, S. Rodriguez)
+        position: Autonomous Racing Car — Vision and RL (COVAPSY)
+        location: Gif-sur-Yvette, France
         start_date: 2024-01
         end_date: 2024-06
-        summary: Computer vision and reinforcement learning for guiding a reduced-scale autonomous
-          car.
         highlights:
-          - Developed vision-based spatial reasoning for autonomous navigation.
-          - Participated in the COVAPSY competition at ENS Paris-Saclay.
+          - Trained a camera-only driving policy with PPO in a Webots digital twin for a 1/10-scale car (Raspberry
+            Pi 5); reduced the input to cropped, binarized frames and studied the gap between simulated and real
+            images.
+
+    Teaching and Outreach:
+      - bullet: "Agrégation (2025): trained to design and deliver engineering and computer science lessons; designed a
+          three-week teaching sequence for 32 high-school students based on the Hublex exoskeleton."
+      - bullet: "Invited lecturer: four Master's-level computer science lectures (2024–2025)."
+      - bullet: Tutoring in mathematics and physics for high-school students (since 2020).
+      - bullet: "Catamaran instructor, Les Glénans sailing school (since 2020): with another instructor, responsible
+          for 14 children on 8 catamarans during one- to two-week courses."
+      - bullet: "Science outreach, French Embassy in Berlin, Service for Science and Technology (June–Sept. 2025):
+          coordinated the first Fête de la Science in Germany, 20 events in 7 Franco-German high schools; mapped the
+          German research and innovation ecosystem for diplomatic reporting."
+
+    Personal Projects:
+      - bullet: "Edge AI on a Radxa Rock 4D: vision-language (Qwen2.5-VL-7B, 4-bit) and small language models running
+          fully on-device for real-time spatial analysis."
+      - bullet: Hackathons (HackTheWorld 2026, on world models); embedded projects on Arduino.
 
     Technical Skills:
       - label: Programming
-        details: Python (NumPy, SciPy, OpenCV, Matplotlib), C, C++, MATLAB, SQL, VHDL
-      - label: AI / ML
-        details: PyTorch, PyTorch Geometric, Keras, ultralytics, TensorFlow, scikit-learn, CUDA,
-          Apache Spark, Pandas, JAX
+        details: Python, C, C++, MATLAB, SQL, VHDL, Bash
+      - label: ML / Data
+        details: PyTorch (+ Geometric), TopoModelX, TensorFlow, Keras, scikit-learn, Ultralytics, Stable-Baselines3,
+          OpenCV, CUDA, Apache Spark, Pandas
       - label: Tools
-        details: Git / GitHub, Bash & Unix, LaTeX, Typst, Notion, MS Office, Canva
+        details: Git/GitHub, Linux, LaTeX, Typst
 
     Language Skills:
       - label: French
         details: Native
       - label: English
-        details: Professional working proficiency (IELTS 7 — C1)
+        details: IELTS Academic 8.0 (Nov. 2026)
       - label: German
-        details: Professional working proficiency (B2–C1)
+        details: B2–C1
       - label: Italian
-        details: Conversational (B1-B2)
+        details: B1
 
     Interests & Activities:
       - label: Sports
-        details: Triathlon, catamaran sailing and instructing, climbing
+        details: Triathlon (two half-Ironman races)
       - label: Music
         details: Flute — 16 years of conservatory, symphony and jazz orchestras
-      - label: Teaching
-        details: Maths & Physics one-on-one tutoring (high school); four guest CS lectures at MSc level
+      - label: Other
+        details: Econometrics and philosophy of science
 
 # ---------------------------------------------------------------------------
 # PDF layout (RenderCV only). Tuned so the PDF fits on 2 pages.
