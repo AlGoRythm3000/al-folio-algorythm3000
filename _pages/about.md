@@ -12,7 +12,7 @@ profile:
     <p>Paris, France</p>
     <p><a href="mailto:gabriel.franco@ens-paris-saclay.fr">gabriel.franco@ens-paris-saclay.fr</a></p>
 
-selected_papers: false # includes a list of papers marked as "selected={true}"
+selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
@@ -27,26 +27,29 @@ latest_posts:
 ---
 
 I am a machine learning student. I hold a master's degree from
-[ENS Paris-Saclay](https://ens-paris-saclay.fr/) in Computer Science and Electrical Engineering,
+[ENS Paris-Saclay](https://ens-paris-saclay.fr/) in Electronics, Electrical Energy and Control (E3A),
 and I am currently enrolled in the [IASD](https://www.masteriasd.eu/) master's in Artificial Intelligence,
 Machine Learning and Data Science ([ENS Ulm](https://www.ens.psl.eu/) / [Mines Paris](https://www.minesparis.psl.eu/) /
 [Université Paris Dauphine-PSL](https://dauphine.psl.eu/)). I was also admitted to the French
-[*Agrégation*](https://en.wikipedia.org/wiki/Agr%C3%A9gation) in Engineering and Computer Sciences (national rank 15/151).
+[*Agrégation*](https://en.wikipedia.org/wiki/Agr%C3%A9gation) in Engineering Sciences, Computer Engineering option (ranked 15th of 151).
 
 From April to September 2027, I will be a **Visiting Student Researcher at [Microsoft Research](https://www.microsoft.com/en-us/research/) (Spatial AI Lab, Zurich)**
-for my Master's thesis, studying the cone effect and the modality gap in multimodal embedding models (CLIP, SigLIP). I am looking for a
-**PhD position in robotics and computer vision** starting in October 2027.
+for my Master's thesis, studying the cone effect and the modality gap in vision-language encoders (CLIP, SigLIP). I am looking for a
+**PhD in computer vision and robot learning** starting in October 2027, with the long-term goal of an academic career
+combining research and teaching.
 
-The topic I worked the most on so far has been **geometric and topological deep learning** &mdash; graph neural networks,
-rewiring and lifting techniques, and the oversmoothing / oversquashing problems &mdash; as a research assistant at
+The topic I worked the most on so far has been **topological deep learning** &mdash; graph and topological neural networks,
+liftings to higher-order domains, and the oversquashing problem &mdash; as a research intern at
 [INRIA Saclay](https://www.inria.fr/en/inria-saclay-centre) and [CentraleSupélec](https://www.centralesupelec.fr/)
-(March&ndash;August 2026). This work led to two manuscripts in preparation. I have also worked on applied machine
-learning for tax-fraud estimation at the [French Ministry of the Economy and Finance](https://www.economie.gouv.fr/dgfip), on RNN-based
-control of an exoskeleton at [Hublex](https://www.hublex.co/), on post-seismic damage detection
-with YOLO at the [University of Pavia](https://web-en.unipv.it/), and on computer vision and
-reinforcement learning for autonomous racing.
+(March&ndash;August 2026). This work led to a first-author manuscript (in preparation, to be submitted to ICML 2027),
+then to a sole-author survey written after the internship, whose
+[full draft is online]({{ '/assets/pdf/Franco_2026_survey_oversquashing_higher_order.pdf' | relative_url }}).
+I have also worked on applied machine learning for tax-gap estimation at the
+[French Ministry of the Economy and Finance](https://www.economie.gouv.fr/dgfip), on sequence models for exoskeleton
+control at [Hublex](https://www.hublex.co/), on post-earthquake damage detection with YOLO at the
+[University of Pavia](https://web-en.unipv.it/), and on computer vision and reinforcement learning for autonomous racing.
 
-Outside research I regularly teach math or physics, and play the flute since 6 years old. Also an enormous fan of outdoor activities : I race triathlons and love going climbing (bouldering or trad climbing), in addition to being a sailing instructor in the ["Glénans"](https://www.glenans.asso.fr/) organisation since 2020. Cinema, [philosophy](https://de.wikipedia.org/wiki/Beantwortung_der_Frage:_Was_ist_Aufkl%C3%A4rung%3F) and [modern art](https://www.wikiart.org/en/laszlo-moholy-nagy) are probably the cultural domains I'm probably the most interested in !  
+Outside research I regularly teach math or physics, and play the flute (16 years of conservatory). Also an enormous fan of outdoor activities : I race triathlons and love going climbing (bouldering or trad climbing), in addition to being a sailing instructor in the ["Glénans"](https://www.glenans.asso.fr/) organisation since 2020. Cinema, [philosophy](https://de.wikipedia.org/wiki/Beantwortung_der_Frage:_Was_ist_Aufkl%C3%A4rung%3F) and [modern art](https://www.wikiart.org/en/laszlo-moholy-nagy) are probably the cultural domains I'm probably the most interested in !  
 
 See my [CV](/al-folio-algorythm3000/cv/) for the full story, or get in touch by
 [email](mailto:gabriel.franco@ens-paris-saclay.fr).
