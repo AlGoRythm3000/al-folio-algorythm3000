@@ -1,0 +1,216 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta name="robots" content="noindex, nofollow, noarchive"> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Music Transformer: scores vs performances (MSc course project, 2026/2027) | Gabriel Franco </title> <meta name="author" content="Gabriel Franco"> <meta name="description" content="Reimplementing relative self-attention with its memory-efficient skewing trick, and testing whether it helps more on quantized scores or on expressive piano performances"> <meta name="keywords" content="Gabriel Franco, machine learning, geometric deep learning, topological deep learning, graph neural networks, computer vision, robot learning, data science, ENS Paris-Saclay, IASD"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/al-folio-algorythm3000/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/al-folio-algorythm3000/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A7%A0&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/al-folio-algorythm3000/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://algorythm3000.github.io/al-folio-algorythm3000/projects/9_project/"> <script src="/al-folio-algorythm3000/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/al-folio-algorythm3000/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/al-folio-algorythm3000/"> <span class="font-weight-bold">Gabriel</span> Franco </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/al-folio-algorythm3000/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/al-folio-algorythm3000/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/al-folio-algorythm3000/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/al-folio-algorythm3000/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/al-folio-algorythm3000/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/al-folio-algorythm3000/cv/">cv </a> </li> <li class="nav-item "> <a class="nav-link" href="/al-folio-algorythm3000/teaching/">teaching </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Music Transformer: scores vs performances (MSc course project, 2026/2027)</h1> <p class="post-description">Reimplementing relative self-attention with its memory-efficient skewing trick, and testing whether it helps more on quantized scores or on expressive piano performances</p> </header> <article> <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 1rem;"> <a href="https://dauphine.psl.eu/" title="Université Paris Dauphine-PSL" target="_blank" rel="noopener" style="background: #fff; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; height: 54px;"><img src="/al-folio-algorythm3000/assets/img/logos/dauphine-psl.png" alt="Université Paris Dauphine-PSL" style="height: 26px; width: auto;"></a> </div> <p><strong>Université Paris Dauphine-PSL, MSc IASD — course project for the Large Language Models course (December 2026)</strong> · reimplementation and study of <a href="https://arxiv.org/abs/1809.04281" rel="external nofollow noopener" target="_blank">Music Transformer</a> (Huang et al., 2018).</p> <table class="table table-sm text-center"> <thead> <tr> <th>Question</th> <th>Data</th> <th>Model</th> <th>Stack</th> </tr> </thead> <tbody> <tr> <td>does relative attention help more on <strong>scores</strong> or on <strong>performances</strong>?</td> <td>ASAP: 221 piano pieces, each as a score and as an aligned performance · JSB Chorales</td> <td>Transformer decoder, 4 layers × 8 heads, 1,024-token context (3.3–4.3 M parameters)</td> <td>PyTorch · 12 main runs, one A100 each on Modal</td> </tr> </tbody> </table> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <video src="/al-folio-algorythm3000/assets/video/music-transformer/arcs.mp4" class="img-fluid rounded z-depth-1" style="width: 100%;" autoplay="" loop="" muted="" playsinline="" aria-label="Attention arcs on a piano roll of a Bach prelude, for the score and the performance, with absolute and relative attention"></video> </div> </div> <div class="caption"> Where the model looks. Each frame: one note of a Bach prelude (black, pink band) and the earlier notes that each head of the last layer attends to most (colour = head, width = weight). Top: the score; bottom: a pianist's performance of the same passage. Left: absolute attention; right: relative. </div> <h2 id="part-1--the-project-at-a-glance">Part 1 — The project at a glance</h2> <h3 id="situation">Situation</h3> <p>Music Transformer adds <strong>relative attention</strong> to a Transformer decoder: on top of the usual query–key score, each head learns a term that depends only on the <em>distance</em> between two tokens. Music should benefit, since motifs and rhythms repeat at regular distances. The paper reports a large gain on JSB Chorales (−14 % NLL) but a small one on piano performances (−1.4 %). Between those two datasets, the musical style, the encoding and the type of data all change at once, so one cannot tell why the gain shrinks.</p> <h3 id="task">Task</h3> <p>Reimplement relative attention with the paper’s memory-efficient <em>skewing</em> trick, then isolate one factor, <strong>the type of data</strong>. A score is quantized: a repeated motif gives the same tokens every time. A performance is played by a pianist: its timing is expressive, so the same motif never gives exactly the same tokens twice. The <a href="https://github.com/fosfrancesco/asap-dataset" rel="external nofollow noopener" target="_blank">ASAP</a> dataset has the same piano pieces in both forms, so with the same encoding and the same model, only the data type changes.</p> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/al-folio-algorythm3000/assets/img/projects/music-transformer/tokens-480.webp 480w,/al-folio-algorythm3000/assets/img/projects/music-transformer/tokens-800.webp 800w,/al-folio-algorythm3000/assets/img/projects/music-transformer/tokens-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/al-folio-algorythm3000/assets/img/projects/music-transformer/tokens.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" alt="The first notes of a Bach prelude as a score and as a performance, with the event tokens of each: regular 120 ms time shifts for the score, irregular shifts for the performance" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> Each piece becomes a sequence of events: a note starts, a note stops, time moves forward by 10 ms to 1 s. In this score every step is +120 ms (a sixteenth note); in the performance, the same notes give irregular steps. </div> <h3 id="action">Action</h3> <ul> <li> <strong>Implemented</strong> a decoder with absolute or relative attention, the relative term computed either naively (Shaw et al., 2018) or with skewing. Unit tests check that both give the same logits.</li> <li> <strong>Measured</strong> the peak memory of one attention layer against the sequence length, on an A100.</li> <li> <strong>Checked</strong> the paper’s result on JSB Chorales.</li> <li> <strong>Ran the main experiment</strong>: {absolute, relative} × {score, performance} on ASAP, 3 seeds each, early stopping within 40,000 steps, with 95 % bootstrap intervals over test pieces and seeds.</li> <li> <strong>Visualized</strong> where the model looks: attention arcs on a piano roll, videos with sound, generated continuations.</li> </ul> <h3 id="result">Result</h3> <ul> <li> <strong>Skewing works</strong>: same logits as the naive version, <strong>16× less memory</strong> at 1,024 tokens. The naive version runs out of memory at 4,096 tokens on a 40 GB A100; skewing reaches 12,288.</li> <li> <strong>The paper’s JSB result holds</strong>: relative attention lowers the test NLL by 6.8 % (paper: 14 %, comparing models of different sizes).</li> <li> <strong>The gain is larger on scores</strong>: 1.9 % on scores against 0.55 % on performances, about 3.5× more, the same direction as the paper. The gap is clear over test pieces but only borderline once seed variance is included (P ≈ 0.06 with 3 seeds).</li> <li> <strong>Relative attention learns faster</strong>: it reaches the absolute model’s best NLL in about 3× fewer steps, though each step costs about 4× more time in our implementation.</li> </ul> <hr> <h2 id="part-2--deep-dive">Part 2 — Deep dive</h2> <h3 id="skewing-relative-attention-without-an-l--l--d-tensor">Skewing: relative attention without an L × L × D tensor</h3> <p>The relative term needs, for every query \(i\) and key \(j\), a learned embedding of the distance \(i - j\). The naive version gathers these embeddings into an \(L \times L \times D\) tensor. Skewing multiplies the queries once by the \(L\) distance embeddings, \(Q E_r^\top\) (\(L \times L\)), then pads one column, reshapes and drops a row, so that every entry lands at its \((i, j)\) position:</p> \[\mathrm{Attention} = \mathrm{softmax}\!\left(\frac{QK^\top + \mathrm{skew}(Q E_r^\top)}{\sqrt{D_h}}\right) V.\] <p>With PyTorch’s fused kernels, as used in training, absolute attention never stores the \(L \times L\) matrix at all, while relative attention still needs its \(L \times L\) bias: skewing removes the \(O(L^2 D)\) term, not the \(O(L^2)\) one.</p> <h3 id="results">Results</h3> <div class="row"> <div class="col-sm-6 mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/al-folio-algorythm3000/assets/img/projects/music-transformer/memory-480.webp 480w,/al-folio-algorythm3000/assets/img/projects/music-transformer/memory-800.webp 800w,/al-folio-algorythm3000/assets/img/projects/music-transformer/memory-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/al-folio-algorythm3000/assets/img/projects/music-transformer/memory.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" alt="Peak memory of one attention layer against sequence length: the naive relative attention uses 16 times more memory than skewing, which matches absolute attention" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div class="col-sm-6 mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/al-folio-algorythm3000/assets/img/projects/music-transformer/gain-480.webp 480w,/al-folio-algorythm3000/assets/img/projects/music-transformer/gain-800.webp 800w,/al-folio-algorythm3000/assets/img/projects/music-transformer/gain-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/al-folio-algorythm3000/assets/img/projects/music-transformer/gain.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" alt="Test NLL reduction from relative attention: 1.9 percent on scores, 0.6 percent on performances, with 95 percent intervals and one point per seed" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> Left: peak memory of one attention layer (forward + backward); with skewing, relative attention costs the same memory as absolute attention. Right: gain of relative attention on each data type, with 95 % intervals and one circle per seed. </div> <table class="table table-sm"> <thead> <tr> <th>Dataset</th> <th>Data type</th> <th>Gain of relative attention (ours)</th> <th>Paper</th> </tr> </thead> <tbody> <tr> <td>JSB Chorales</td> <td>score</td> <td>6.8 % [4.8, 9.1]</td> <td>14 %</td> </tr> <tr> <td>ASAP</td> <td>score</td> <td> <strong>1.9 %</strong> [0.1, 3.7]</td> <td>—</td> </tr> <tr> <td>ASAP</td> <td>performance</td> <td> <strong>0.55 %</strong> [0.1, 1.0]</td> <td>—</td> </tr> <tr> <td>Piano-e-Competition</td> <td>performance</td> <td>—</td> <td>1.4 %</td> </tr> </tbody> </table> <p>The paper’s two numbers come from different datasets; ours compare the two data types on the same pieces. Relative attention is better on 18 of the 21 test pieces, for both data types.</p> <div class="row"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/al-folio-algorythm3000/assets/img/projects/music-transformer/curves-480.webp 480w,/al-folio-algorythm3000/assets/img/projects/music-transformer/curves-800.webp 800w,/al-folio-algorythm3000/assets/img/projects/music-transformer/curves-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/al-folio-algorythm3000/assets/img/projects/music-transformer/curves.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" alt="Validation NLL during training: relative attention reaches a lower NLL in far fewer steps, on scores and on performances" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> Validation NLL during training, one line per seed. Relative attention learns much faster, then stops improving sooner and is stopped early. </div> <h3 id="listen">Listen</h3> <div class="row"> <div class="col-sm-6 mt-3 mt-md-0"> <video src="/al-folio-algorythm3000/assets/video/music-transformer/attention_score.mp4" class="img-fluid rounded z-depth-1" style="width: 100%;" controls="" preload="metadata" aria-label="Video of the attention following the score, with sound"></video> </div> <div class="col-sm-6 mt-3 mt-md-0"> <video src="/al-folio-algorythm3000/assets/video/music-transformer/attention_performance.mp4" class="img-fluid rounded z-depth-1" style="width: 100%;" controls="" preload="metadata" aria-label="Video of the attention following the performance, with sound"></video> </div> </div> <div class="caption"> The attention following the music, for the score (left) and the performance (right); absolute attention on top, relative below. The sound is a simple synthesizer, every note at the same loudness (the models have no velocity). </div> <p>Continuations of the same prelude: the first 6 seconds or so are the real opening (256 tokens), the rest is generated by each model (1,024 tokens).</p> <table class="table table-sm text-center"> <thead> <tr> <th></th> <th>Absolute attention</th> <th>Relative attention</th> </tr> </thead> <tbody> <tr> <td style="vertical-align: middle;"><strong>Score</strong></td> <td><audio controls="" preload="none" style="width: 100%;" src="/al-folio-algorythm3000/assets/audio/music-transformer/score-absolute.mp3"></audio></td> <td><audio controls="" preload="none" style="width: 100%;" src="/al-folio-algorythm3000/assets/audio/music-transformer/score-relative.mp3"></audio></td> </tr> <tr> <td style="vertical-align: middle;"><strong>Performance</strong></td> <td><audio controls="" preload="none" style="width: 100%;" src="/al-folio-algorythm3000/assets/audio/music-transformer/performance-absolute.mp3"></audio></td> <td><audio controls="" preload="none" style="width: 100%;" src="/al-folio-algorythm3000/assets/audio/music-transformer/performance-relative.mp3"></audio></td> </tr> </tbody> </table> <h3 id="limitations">Limitations</h3> <ul> <li> <strong>3 seeds.</strong> The gap between scores and performances is consistent across seeds and test pieces, but its interval over seeds touches zero.</li> <li> <strong>Not a parameter-matched comparison.</strong> The relative model has 32 % more parameters (its distance embeddings). This does not affect the comparison between data types, since both use the same two models, but the size of each gain is not only due to the inductive bias.</li> <li> <strong>Simplified encoding.</strong> No velocity or pedal, one performance per piece, and scores played at a fixed tempo.</li> </ul> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Gabriel Franco. © Gabriel Franco. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/al-folio-algorythm3000/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/al-folio-algorythm3000/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/al-folio-algorythm3000/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/al-folio-algorythm3000/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/al-folio-algorythm3000/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/al-folio-algorythm3000/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/al-folio-algorythm3000/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/al-folio-algorythm3000/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/al-folio-algorythm3000/assets/al_img_tools/js/zoom.js"></script> <script defer src="/al-folio-algorythm3000/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/al-folio-algorythm3000/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/al-folio-algorythm3000/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/al-folio-algorythm3000/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/al-folio-algorythm3000/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/al-folio-algorythm3000/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Research and engineering projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/al-folio-algorythm3000/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/al-folio-algorythm3000/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "Curriculum vitae &amp;mdash; education, research and professional experience, projects and skills.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/al-folio-algorythm3000/cv/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Lectures and tutoring.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/al-folio-algorythm3000/teaching/";
+          },
+        },{id: "post-hello",
+        
+          title: "Hello",
+        
+        description: "Why this site exists and what I plan to write about.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/al-folio-algorythm3000/blog/2026/hello/";
+          
+        },
+      },{id: "news-admitted-to-the-agrégation-in-engineering-sciences-computer-engineering-option-ranked-15th-of-151",
+          title: 'Admitted to the Agrégation in Engineering Sciences (Computer Engineering option) — ranked 15th...',
+          description: "",
+          section: "News",},{id: "news-coordinated-the-first-fête-de-la-science-in-germany-at-the-french-embassy-in-berlin-20-events-across-7-franco-german-high-schools-de-fr",
+          title: 'Coordinated the first « Fête de la Science » in Germany at the French Embassy...',
+          description: "",
+          section: "News",},{id: "news-wrapped-up-my-data-scientist-internship-at-the-ministry-of-the-economy-and-finance-tax-gap-estimation-with-gradient-boosting-and-shapley-value-explainability",
+          title: 'Wrapped up my data-scientist internship at the Ministry of the Economy and Finance...',
+          description: "",
+          section: "News",},{id: "news-research-intern-in-topological-deep-learning",
+          title: 'Research intern in topological deep learning',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/news/announcement_2/";
+            },},{id: "news-started-the-iasd-msc-ai-machine-learning-amp-amp-data-science-at-ens-ulm-mines-paris-dauphine-psl-books",
+          title: 'Started the IASD MSc (AI, Machine Learning &amp;amp;amp; Data Science) at ENS Ulm...',
+          description: "",
+          section: "News",},{id: "news-accepted-as-a-visiting-student-researcher-at-microsoft-research-spatial-ai-lab-zurich-for-my-master-s-thesis-april-september-2027-studying-the-cone-effect-and-the-modality-gap-in-multimodal-embedders-clip-siglip-tada",
+          title: 'Accepted as a Visiting Student Researcher at Microsoft Research (Spatial AI Lab, Zurich)...',
+          description: "",
+          section: "News",},{id: "projects-learned-liftings-for-topological-neural-networks-gap-year-research-internship-2025-2026",
+          title: 'Learned liftings for topological neural networks (gap-year research internship, 2025/2026)',
+          description: "What does a differentiable lifting actually learn? A modular pipeline, structure-aware cell scoring and a differentiable over-squashing objective",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/1_project/";
+            },},{id: "projects-tax-gap-estimation-gap-year-internship-2025-2026",
+          title: 'Tax-gap estimation (gap-year internship, 2025/2026)',
+          description: "Machine learning to correct the selection bias of tax audits, behind the first bottom-up estimate of the corporate income tax gap in France",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/2_project/";
+            },},{id: "projects-post-seismic-damage-detection-m1-internship-2023-2024",
+          title: 'Post-seismic damage detection (M1 internship, 2023/2024)',
+          description: "Fine-tuning YOLOv8, v9 and v10 to detect cracks, spalling, corrosion and leaching on photos taken after earthquakes",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/3_project/";
+            },},{id: "projects-rnn-control-for-an-exoskeleton-m2-industrial-project-2024-2025",
+          title: 'RNN control for an exoskeleton (M2 industrial project, 2024/2025)',
+          description: "Predicting when the operator wants to release a load, with LSTM and CNN-LSTM models, for an industrial ergoskeleton",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/4_project/";
+            },},{id: "projects-camera-only-autonomous-car-m1-research-project-2023-2024",
+          title: 'Camera-only autonomous car (M1 research project, 2023/2024)',
+          description: "Reinforcement learning in simulation and image preprocessing to drive a 1/10-scale car on a track marked only by white lines",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/5_project/";
+            },},{id: "projects-local-edge-ai-pipeline-on-radxa-rock-4d-personal-project-2025-present",
+          title: 'Local Edge-AI pipeline on Radxa Rock 4D (personal project, 2025 – present)',
+          description: "On-device LLMs and VLM-based vision tools for real-time spatial analysis",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/6_project/";
+            },},{id: "projects-do-liftings-reduce-over-squashing-gap-year-research-internship-2025-2026",
+          title: 'Do liftings reduce over-squashing? (gap-year research internship, 2025/2026)',
+          description: "A controlled measurement of how lifting a graph to a cell complex, a simplicial complex or a hypergraph changes over-squashing between its nodes",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/7_project/";
+            },},{id: "projects-measuring-over-squashing-beyond-graphs-research-project-2026-2027",
+          title: 'Measuring over-squashing beyond graphs (research project, 2026/2027)',
+          description: "A survey of what is proved, heuristic or open about over-squashing measures on simplicial complexes, cell complexes, hypergraphs and combinatorial complexes",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/8_project/";
+            },},{id: "projects-music-transformer-scores-vs-performances-msc-course-project-2026-2027",
+          title: 'Music Transformer: scores vs performances (MSc course project, 2026/2027)',
+          description: "Reimplementing relative self-attention with its memory-efficient skewing trick, and testing whether it helps more on quantized scores or on expressive piano performances",
+          section: "Projects",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/projects/9_project/";
+            },},{id: "teachings-guest-lectures-amp-mdash-computer-science-msc",
+          title: 'Guest lectures &amp;amp;mdash; Computer Science (MSc)',
+          description: "Invited lectures on computer science topics at the master&#39;s level.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/teachings/guest-lectures-computer-science/";
+            },},{id: "teachings-maths-amp-amp-physics-chemistry-tutoring",
+          title: 'Maths &amp;amp;amp; Physics/Chemistry tutoring',
+          description: "One-to-one high-school tutoring in mathematics and physics/chemistry.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/al-folio-algorythm3000/teachings/maths-physics-tutoring/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/al-folio-algorythm3000/assets/rendercv/rendercv_output/Gabriel_Franco_CV.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%67%61%62%72%69%65%6C.%66%72%61%6E%63%6F@%65%6E%73-%70%61%72%69%73-%73%61%63%6C%61%79.%66%72", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/AlGoRythm3000", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/gabriel-franco-b401161a2", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/al-folio-algorythm3000/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/al-folio-algorythm3000/assets/al_search/js/shortcut-key.js"></script> </body> </html>
