@@ -31,7 +31,7 @@ I am a machine learning student. I hold a master's degree from
 and I am currently enrolled in the [IASD](https://www.masteriasd.eu/) master's in Artificial Intelligence,
 Machine Learning and Data Science ([ENS Ulm](https://www.ens.psl.eu/) / [Mines Paris](https://www.minesparis.psl.eu/) /
 [Université Paris Dauphine-PSL](https://dauphine.psl.eu/)). I was also admitted to the French
-[*Agrégation*](https://en.wikipedia.org/wiki/Agr%C3%A9gation) in Engineering Sciences, Computer Engineering option (ranked 15th of 151).
+[*Agrégation*](https://en.wikipedia.org/wiki/Agr%C3%A9gation) in Engineering Sciences, Computer Engineering option.
 
 From April to September 2027, I will be a **Visiting Student Researcher at [Microsoft Research](https://www.microsoft.com/en-us/research/) (Spatial AI Lab, Zurich)**
 for my Master's thesis, studying the cone effect and the modality gap in vision-language encoders (CLIP, SigLIP). I am looking for a
